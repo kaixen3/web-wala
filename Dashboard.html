@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Dashboard - Global Reciprocal Colleges</title>
+<link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <img src="assets/logo.png" alt="Global Reciprocal Colleges" class="brand-logo-img" />
+    <span class="brand-disclaimer">Disclaimer: Unofficial Site</span>
+  </a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="index.html#events" class="nav-link">Events</a></li>
+
+    <li class="nav-item" id="academicsItem">
+      <button class="nav-link" id="academicsBtn">Academics <span class="caret">&#9662;</span></button>
+      <div class="dropdown">
+        <a href="#">Programs Offered</a>
+        <a href="#">Curriculum</a>
+        <a href="#">Faculty</a>
+      </div>
+    </li>
+
+    <li class="nav-item" id="studentServicesItem">
+      <button class="nav-link" id="studentServicesBtn">Student Services <span class="caret">&#9662;</span></button>
+      <div class="dropdown">
+        <a href="#">Admission</a>
+        <a href="#">Library</a>
+        <a href="#">Scholarship</a>
+        <a href="#">Office of the Student Affairs</a>
+        <button type="button" class="apply-exam" id="openExamBtn">Apply for Entrance Exam</button>
+      </div>
+    </li>
+
+    <li><a href="index.html#alumni" class="nav-link">Alumni Services</a></li>
+    <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+    <li><a href="index.html#about" class="nav-link">About Us</a></li>
+    <li><a href="dashboard.html" class="nav-link">My Dashboard</a></li>
+  </ul>
+</header>
+
+<div class="dashboard-wrap">
+  <div class="dashboard-card">
+    <h1>MY DASHBOARD</h1>
+
+    <div class="avatar" id="avatar">?</div>
+
+    <h2 id="dashName">-</h2>
+    <p class="subtitle" id="dashPosition">-</p>
+
+    <div class="info-row">
+      <span class="label">Name</span>
+      <span class="value" id="rowName">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Position</span>
+      <span class="value" id="rowPosition">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Email</span>
+      <span class="value" id="rowEmail">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Role</span>
+      <span class="value" id="rowRole">-</span>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">LOG-OUT</button>
+  </div>
+</div>
+
+<!-- ============ ENTRANCE EXAM MODAL ============ -->
+<div class="modal-overlay" id="examOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeExamBtn">&times;</button>
+    <h2>APPLY FOR ENTRANCE EXAM</h2>
+
+    <form id="examForm" novalidate>
+      <div class="field">
+        <label for="examName">Full Name:</label>
+        <input type="text" id="examName" placeholder="e.g Juan Dela Cruz" required />
+      </div>
+      <div class="field">
+        <label for="examEmail">Email:</label>
+        <input type="email" id="examEmail" placeholder="e.g juandelacruz@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="examCourse">Preferred Course:</label>
+        <select id="examCourse" required>
+          <option value="">Select a course</option>
+          <option>BS Information Technology</option>
+          <option>BS Business Administration</option>
+          <option>BS Education</option>
+          <option>BS Criminology</option>
+          <option>BS Hospitality Management</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="examDate">Preferred Exam Date:</label>
+        <input type="date" id="examDate" required />
+      </div>
+
+      <div class="modal-row" style="justify-content: flex-end;">
+        <button type="submit" class="btn-primary">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=7"></script>
+<script src="dashboard.js?v=7"></script>
+</body>
+</html>

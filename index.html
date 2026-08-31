@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Global Reciprocal Colleges - Unofficial Site</title>
+<link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <img src="assets/logo.png" alt="Global Reciprocal Colleges" class="brand-logo-img" />
+    <span class="brand-disclaimer">Disclaimer: Unofficial Site</span>
+  </a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="#events" class="nav-link">Events</a></li>
+
+    <li class="nav-item" id="academicsItem">
+      <button class="nav-link" id="academicsBtn">Academics <span class="caret">&#9662;</span></button>
+      <div class="dropdown">
+        <a href="#">Programs Offered</a>
+        <a href="#">Curriculum</a>
+        <a href="#">Faculty</a>
+      </div>
+    </li>
+
+    <li class="nav-item" id="studentServicesItem">
+      <button class="nav-link" id="studentServicesBtn">Student Services <span class="caret">&#9662;</span></button>
+      <div class="dropdown">
+        <a href="#">Admission</a>
+        <a href="#">Library</a>
+        <a href="#">Scholarship</a>
+        <a href="#">Office of the Student Affairs</a>
+        <button type="button" class="apply-exam" id="openExamBtn">Apply for Entrance Exam</button>
+      </div>
+    </li>
+
+    <li><a href="#alumni" class="nav-link">Alumni Services</a></li>
+    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+    <li><a href="#about" class="nav-link">About Us</a></li>
+  </ul>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>GLOBAL RECIPROCAL COLLEGES</h1>
+    <p class="tagline">TOUCHING HEARTS, RENEWING MINDS, TRANSFORMING LIVES</p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>MISSION</h2>
+        <p>GRC is creating a culture for successful, socially responsible, morally upright skilled workers and highly competent professionals through values-based quality education.</p>
+      </div>
+      <div class="card">
+        <h2>VISION</h2>
+        <p>A global community of excellent individuals with values.</p>
+      </div>
+    </div>
+
+    <p class="dev-note">invisible button below sign-up to reset account.</p>
+  </div>
+</section>
+
+<!-- ============ LOGIN TRIGGER ============ -->
+<div class="page-actions">
+  <button class="open-login-btn" id="openLoginBtn">Log In</button>
+</div>
+
+<!-- ============ LOGGED-IN DASHBOARD VIEW (shown here after login, no page change needed) ============ -->
+<div class="dashboard-wrap" id="homeDashboard" style="display:none;">
+  <div class="dashboard-card">
+    <h1>MY DASHBOARD</h1>
+
+    <div class="avatar" id="homeAvatar">?</div>
+
+    <h2 id="homeDashName">-</h2>
+    <p class="subtitle" id="homeDashPosition">-</p>
+
+    <div class="info-row">
+      <span class="label">Name</span>
+      <span class="value" id="homeRowName">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Position</span>
+      <span class="value" id="homeRowPosition">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Email</span>
+      <span class="value" id="homeRowEmail">-</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Role</span>
+      <span class="value" id="homeRowRole">-</span>
+    </div>
+
+    <button class="logout-btn" id="homeLogoutBtn">LOG-OUT</button>
+  </div>
+</div>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeLoginBtn">&times;</button>
+    <h2>LOG-IN</h2>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Registered Email:</label>
+        <input type="email" id="loginEmail" placeholder="e.g juandelacruz@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password:</label>
+        <div class="password-wrapper">
+          <input type="password" id="loginPassword" placeholder="Registered Password" required />
+          <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Show password">
+            <svg class="eye-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="1" y1="1" x2="23" y2="23" style="display:none;"/></svg>
+          </button>
+        </div>
+        <p class="field-error" id="loginError">Incorrect email or password.</p>
+      </div>
+
+      <div class="modal-row">
+        <button type="submit" class="btn-primary">Log-in</button>
+        <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+      </div>
+    </form>
+
+    <p class="modal-footer-text">
+      Don't have an account?
+      <button type="button" class="link-btn" id="goToSignupBtn">Sign Up</button>
+    </p>
+
+    <p class="demo-hint">Demo login &mdash; email: <strong>jayiscotton@gmail.com</strong>, password: <strong>password123</strong></p>
+
+    <!-- Invisible reset-account button, a thin strip under the demo hint -->
+    <button type="button" class="invisible-reset" id="resetAccountBtn" title="reset account" aria-hidden="true"></button>
+  </div>
+</div>
+
+<!-- ============ SIGN UP MODAL ============ -->
+<div class="modal-overlay" id="signupOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeSignupBtn">&times;</button>
+    <h2>SIGN UP</h2>
+
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="signupName">Full Name:</label>
+        <input type="text" id="signupName" placeholder="e.g Juan Dela Cruz" required />
+      </div>
+      <div class="field">
+        <label for="signupEmail">Email:</label>
+        <input type="email" id="signupEmail" placeholder="e.g juandelacruz@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="signupPassword">Password:</label>
+        <div class="password-wrapper">
+          <input type="password" id="signupPassword" placeholder="Create a password" required />
+          <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Show password">
+            <svg class="eye-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="1" y1="1" x2="23" y2="23" style="display:none;"/></svg>
+          </button>
+        </div>
+        <ul class="password-checklist" data-for="signupPassword">
+          <li data-rule="length">At least 8 characters</li>
+          <li data-rule="capital">One capital letter</li>
+        </ul>
+        <p class="field-error" id="signupError">Please fill out all fields correctly.</p>
+      </div>
+
+      <div class="modal-row" style="justify-content: flex-end;">
+        <button type="submit" class="btn-primary">Sign Up</button>
+      </div>
+    </form>
+
+    <p class="modal-footer-text">
+      Already have an account?
+      <button type="button" class="link-btn" id="goToLoginBtn">Log-in</button>
+    </p>
+  </div>
+</div>
+
+<!-- ============ FORGOT PASSWORD MODAL (verification code flow) ============ -->
+<div class="modal-overlay" id="forgotOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeForgotBtn">&times;</button>
+    <h2>FORGOT PASSWORD</h2>
+
+    <!-- STEP 1: Enter email, request a code -->
+    <form id="forgotStep1Form" novalidate>
+      <p class="modal-step-desc">Enter your registered email and we'll send you a verification code.</p>
+      <div class="field">
+        <label for="forgotEmail">Registered Email:</label>
+        <input type="email" id="forgotEmail" placeholder="e.g juandelacruz@gmail.com" required />
+        <p class="field-error" id="forgotStep1Error">No account found with that email.</p>
+      </div>
+      <div class="modal-row" style="justify-content: flex-end;">
+        <button type="submit" class="btn-primary">Send Code</button>
+      </div>
+    </form>
+
+    <!-- STEP 2: Enter the verification code -->
+    <form id="forgotStep2Form" novalidate style="display:none;">
+      <p class="modal-step-desc">Enter the 6-digit code we sent to <strong id="forgotCodeEmailLabel"></strong>.</p>
+      <div class="field">
+        <label for="forgotCode">Verification Code:</label>
+        <input type="text" id="forgotCode" placeholder="e.g 123456" inputmode="numeric" maxlength="6" required />
+        <p class="field-error" id="forgotStep2Error">Incorrect or expired code.</p>
+      </div>
+      <div class="modal-row">
+        <button type="submit" class="btn-primary">Verify Code</button>
+        <button type="button" class="link-btn" id="resendCodeBtn">Resend code</button>
+      </div>
+    </form>
+
+    <!-- STEP 3: Set a new password -->
+    <form id="forgotStep3Form" novalidate style="display:none;">
+      <p class="modal-step-desc">Code verified! Set your new password below.</p>
+      <div class="field">
+        <label for="forgotNewPassword">New Password:</label>
+        <div class="password-wrapper">
+          <input type="password" id="forgotNewPassword" placeholder="New password" required />
+          <button type="button" class="toggle-password" data-target="forgotNewPassword" aria-label="Show password">
+            <svg class="eye-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="1" y1="1" x2="23" y2="23" style="display:none;"/></svg>
+          </button>
+        </div>
+        <ul class="password-checklist" data-for="forgotNewPassword">
+          <li data-rule="length">At least 8 characters</li>
+          <li data-rule="capital">One capital letter</li>
+        </ul>
+        <p class="field-error" id="forgotStep3Error">Something went wrong.</p>
+      </div>
+      <div class="modal-row" style="justify-content: flex-end;">
+        <button type="submit" class="btn-primary">Reset Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ENTRANCE EXAM MODAL ============ -->
+<div class="modal-overlay" id="examOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeExamBtn">&times;</button>
+    <h2>APPLY FOR ENTRANCE EXAM</h2>
+
+    <form id="examForm" novalidate>
+      <div class="field">
+        <label for="examName">Full Name:</label>
+        <input type="text" id="examName" placeholder="e.g Juan Dela Cruz" required />
+      </div>
+      <div class="field">
+        <label for="examEmail">Email:</label>
+        <input type="email" id="examEmail" placeholder="e.g juandelacruz@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="examCourse">Preferred Course:</label>
+        <select id="examCourse" required>
+          <option value="">Select a course</option>
+          <option>BS Information Technology</option>
+          <option>BS Business Administration</option>
+          <option>BS Education</option>
+          <option>BS Criminology</option>
+          <option>BS Hospitality Management</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="examDate">Preferred Exam Date:</label>
+        <input type="date" id="examDate" required />
+      </div>
+
+      <div class="modal-row" style="justify-content: flex-end;">
+        <button type="submit" class="btn-primary">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=7"></script>
+</body>
+</html>
